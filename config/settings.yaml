@@ -1,0 +1,99 @@
+# =============================================================================
+# config/settings.yaml  — Central configuration for the entire project
+# =============================================================================
+
+# ------ Paths ----------------------------------------------------------------
+paths:
+  raw_data:       "data/raw"
+  processed_data: "data/processed"
+  results:        "results"
+  figures:        "results/figures"
+  tables:         "results/tables"
+  models:         "results/models"
+
+# ------ GeoLife Dataset ------------------------------------------------------
+geolife:
+  # Maximum users to load (null = load all available users)
+  max_users: null
+  # Specific user IDs to load, e.g. ["000", "001", "002"] — null = all
+  selected_users: null
+  # Maximum trajectories per user (null = all)
+  max_trajectories_per_user: null
+  # PLT file has 6 header lines to skip
+  plt_header_lines: 6
+  # Column names in a .plt file (after header)
+  plt_columns:
+    - latitude
+    - longitude
+    - zero_field      # always 0 — ignored
+    - altitude
+    - days_since_1899 # fractional day count from 30-Dec-1899
+    - date_str        # e.g. 2008-10-23
+    - time_str        # e.g. 02:53:04
+  # Transportation label file name inside each user folder
+  labels_file: "labels.txt"
+
+# ------ GPS Quality Thresholds -----------------------------------------------
+gps:
+  # Valid latitude range
+  lat_min: -90.0
+  lat_max:  90.0
+  # Valid longitude range
+  lon_min: -180.0
+  lon_max:  180.0
+  # Valid altitude range (metres)
+  alt_min: -500.0
+  alt_max: 9000.0
+  # Maximum realistic instantaneous speed (m/s) — 300 m/s ≈ 1080 km/h (jet)
+  max_speed_ms: 300.0
+  # Minimum number of GPS points for a trajectory to be kept
+  min_points: 10
+
+# ------ Stop Detection -------------------------------------------------------
+stops:
+  # Spatial radius: GPS points within this radius (metres) are considered stopped
+  spatial_radius_m: 50.0
+  # Minimum time (seconds) the device must be within the radius to call it a stop
+  min_stop_duration_s: 60.0
+  # Maximum gap between consecutive points still considered part of a stop
+  max_gap_s: 300.0
+
+# ------ Feature Extraction ---------------------------------------------------
+features:
+  # Sequence length used for DTW (each trajectory resampled to this many points)
+  dtw_sequence_length: 50
+  # Fixed-length vector fields used for Euclidean & Cosine distance
+  fixed_vector_fields:
+    - total_distance_m
+    - duration_s
+    - avg_speed_ms
+    - num_points
+    - num_stops
+    - avg_stop_duration_s
+    - total_stop_duration_s
+    - stops_per_hour
+    - start_lat
+    - start_lon
+    - end_lat
+    - end_lon
+
+# ------ Clustering -----------------------------------------------------------
+clustering:
+  # Default number of clusters to use first
+  n_clusters_default: 3
+  # Range of cluster counts to sweep during experiments
+  n_clusters_range: [2, 3, 4, 5, 6, 7, 8]
+  # Linkage method for Agglomerative Hierarchical Clustering
+  linkage: "average"
+  random_state: 42
+
+# ------ Dashboard Map --------------------------------------------------------
+map:
+  # Maximum routes to display simultaneously on the GPS map
+  max_routes: 20
+  # Default map tile style
+  tile_style: "OpenStreetMap"
+
+# ------ Logging --------------------------------------------------------------
+logging:
+  level: "INFO"       # DEBUG | INFO | WARNING | ERROR

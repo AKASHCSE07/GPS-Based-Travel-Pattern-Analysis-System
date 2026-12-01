@@ -1,0 +1,387 @@
+/* ==============================================================================
+   RouteOps — Professional Dark Geospatial SaaS Theme
+   Exact Color Palette:
+     Main BG:           #0B1120
+     Sidebar BG:        #0F172A
+     Card BG:           #151F32
+     Secondary Card BG: #1A263B
+     Primary Blue:      #3B82F6
+     Cyan Accent:       #22D3EE
+     Primary Text:      #F8FAFC
+     Secondary Text:    #94A3B8
+     Border:            #263449
+     Success:           #10B981
+   ============================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    color: #F8FAFC;
+    background-color: #0B1120;
+}
+
+/* Base App Layout Padding */
+.block-container {
+    padding-top: 1.5rem !important;
+    padding-bottom: 2.5rem !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    max-width: 98% !important;
+}
+
+/* Hide Streamlit Default Header / Footer clutter */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+header {background-color: transparent !important;}
+
+/* ==============================================================================
+   Sidebar Styling
+   ============================================================================== */
+section[data-testid="stSidebar"] {
+    background-color: #0F172A !important;
+    border-right: 1px solid #263449 !important;
+    padding-top: 1rem !important;
+}
+
+section[data-testid="stSidebar"] .block-container {
+    padding: 1rem 1.2rem !important;
+}
+
+/* RouteOps Brand Header */
+.routeops-brand-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.5rem 0.2rem 1.2rem 0.2rem;
+    border-bottom: 1px solid #263449;
+    margin-bottom: 1.2rem;
+}
+
+.routeops-logo-badge {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, #3B82F6 0%, #22D3EE 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.routeops-brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.routeops-brand-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #F8FAFC;
+    line-height: 1.2;
+}
+
+.routeops-brand-subtitle {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: #22D3EE;
+    text-transform: uppercase;
+}
+
+/* Sidebar Radio Navigation Override */
+section[data-testid="stSidebar"] div[role="radiogroup"] {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label {
+    background-color: transparent !important;
+    border-radius: 10px !important;
+    padding: 8px 14px !important;
+    color: #94A3B8 !important;
+    border: 1px solid transparent !important;
+    transition: all 0.2s ease-in-out !important;
+    cursor: pointer !important;
+    margin: 0 !important;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
+    background-color: #151F32 !important;
+    color: #F8FAFC !important;
+    border: 1px solid #263449 !important;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] > label[data-checked="true"],
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {
+    background: linear-gradient(90deg, #1A263B 0%, #151F32 100%) !important;
+    color: #22D3EE !important;
+    border: 1px solid #3B82F6 !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15) !important;
+}
+
+/* Sidebar Info Card */
+.sidebar-info-card {
+    background-color: #151F32;
+    border: 1px solid #263449;
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 1.5rem;
+}
+
+.sidebar-info-header {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #94A3B8;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sidebar-info-row {
+    font-size: 0.8rem;
+    color: #CBD5E1;
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(38, 52, 73, 0.5);
+}
+
+.sidebar-info-row:last-child {
+    border-bottom: none;
+}
+
+/* ==============================================================================
+   Page Header & Titles
+   ============================================================================== */
+.page-header-container {
+    margin-bottom: 1.8rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #263449;
+}
+
+.page-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    color: #22D3EE;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 0.5rem;
+}
+
+.page-title {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #F8FAFC;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.page-subtitle {
+    font-size: 0.95rem;
+    color: #94A3B8;
+    margin-top: 0.4rem;
+    line-height: 1.5;
+}
+
+/* ==============================================================================
+   KPI Cards (RouteOps SaaS Style)
+   ============================================================================== */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 1.8rem;
+}
+
+.kpi-card {
+    background-color: #151F32;
+    border: 1px solid #263449;
+    border-radius: 14px;
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.kpi-card:hover {
+    border-color: #3B82F6;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(11, 17, 32, 0.6);
+}
+
+.kpi-card-glow {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+}
+
+.kpi-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.kpi-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #94A3B8;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.kpi-icon {
+    font-size: 1.15rem;
+    padding: 6px;
+    background: #1A263B;
+    border-radius: 8px;
+    border: 1px solid #263449;
+}
+
+.kpi-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #F8FAFC;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.kpi-meta {
+    font-size: 0.75rem;
+    color: #10B981;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ==============================================================================
+   Content Containers & Panels
+   ============================================================================== */
+.ops-panel {
+    background-color: #151F32;
+    border: 1px solid #263449;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 1.5rem;
+}
+
+.ops-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid #1A263B;
+}
+
+.ops-panel-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #F8FAFC;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ops-panel-desc {
+    font-size: 0.82rem;
+    color: #94A3B8;
+}
+
+/* Map Toolbar & Legend */
+.map-toolbar {
+    background: #151F32;
+    border: 1px solid #263449;
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin-bottom: 12px;
+}
+
+.map-legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    background: #10192A;
+    border: 1px solid #263449;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    color: #CBD5E1;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* Dataframe & Table Overrides */
+[data-testid="stDataFrame"] {
+    background-color: #151F32 !important;
+    border: 1px solid #263449 !important;
+    border-radius: 10px !important;
+    overflow: hidden;
+}
+
+/* Download Buttons */
+div.stDownloadButton > button {
+    background: linear-gradient(180deg, #1E293B 0%, #151F32 100%) !important;
+    color: #F8FAFC !important;
+    border: 1px solid #3B82F6 !important;
+    border-radius: 10px !important;
+    padding: 10px 18px !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    letter-spacing: 0.02em !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 0 4px 12px rgba(11, 17, 32, 0.4) !important;
+}
+
+div.stDownloadButton > button:hover {
+    background: #3B82F6 !important;
+    color: #FFFFFF !important;
+    border-color: #60A5FA !important;
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35) !important;
+    transform: translateY(-1px);
+}
+
+/* Selectbox & Multiselect overrides */
+[data-baseweb="select"] {
+    background-color: #1A263B !important;
+    border-color: #263449 !important;
+    border-radius: 8px !important;
+}
+
+[data-baseweb="select"] * {
+    color: #F8FAFC !important;
+}
