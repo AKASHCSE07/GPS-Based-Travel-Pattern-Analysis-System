@@ -1,0 +1,22 @@
+Metric,Number of Clusters,Silhouette Score,ARI,NMI
+Euclidean,2,0.5848,N/A,N/A
+Euclidean,3,0.4827,N/A,N/A
+Euclidean,4,0.4698,N/A,N/A
+Euclidean,5,0.4515,N/A,N/A
+Euclidean,6,0.3912,N/A,N/A
+Euclidean,7,0.3681,N/A,N/A
+Euclidean,8,0.3217,N/A,N/A
+Cosine,2,0.412,N/A,N/A
+Cosine,3,0.4249,N/A,N/A
+Cosine,4,0.4948,N/A,N/A
+Cosine,5,0.5062,N/A,N/A
+Cosine,6,0.4873,N/A,N/A
+Cosine,7,0.4657,N/A,N/A
+Cosine,8,0.464,N/A,N/A
+DTW,2,0.6392,N/A,N/A
+DTW,3,0.719,N/A,N/A
+DTW,4,0.7147,N/A,N/A
+DTW,5,0.7205,N/A,N/A
+DTW,6,0.6761,N/A,N/A
+DTW,7,0.6469,N/A,N/A
+DTW,8,0.6331,N/A,N/A

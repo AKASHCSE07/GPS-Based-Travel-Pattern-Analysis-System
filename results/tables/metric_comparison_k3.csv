@@ -1,0 +1,4 @@
+Metric,Number of Clusters,Silhouette Score,ARI,NMI
+Euclidean,3,0.4827,N/A,N/A
+Cosine,3,0.4249,N/A,N/A
+DTW,3,0.719,N/A,N/A
