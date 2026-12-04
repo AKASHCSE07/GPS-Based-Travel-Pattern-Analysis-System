@@ -3,6 +3,7 @@
 A complete Python-based Machine Learning project that analyses real-world GPS trajectory data from the Microsoft GeoLife dataset. The project extracts route, duration, and stop-frequency features from GPS trips, compares three distance metrics (Euclidean, DTW, Cosine), groups trips using hierarchical clustering, and presents results through an interactive Streamlit dashboard.
 
 ---
+Website Link -- https://gps-based-travel-pattern-analysis-system-jvtjitapelkyjvp2iwraj.streamlit.app/
 
 ## Table of Contents
 
